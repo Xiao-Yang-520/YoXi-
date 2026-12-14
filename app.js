@@ -227,16 +227,36 @@
     if (!sp) return;
     const params = new URLSearchParams(location.search);
     if (params.get('hold') === 'splash') return;
+    // 原生壳是否已经在屏幕最上层画了同样的启动页
+    const native = !!window.__nativeSplash;
     let done = false;
     const close = () => {
       if (done || !document.body.contains(sp)) return;
       done = true;
       sp.classList.add('is-hidden');
-      setTimeout(() => sp.remove(), 520);
+      setTimeout(() => sp.remove(), 460);
     };
-    // 等首屏真正画出来再收，避免闪一下黑
-    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(close, 460)));
-    setTimeout(close, 3200);
+    // 首屏画出来后，通知原生壳可以交接（原生淡出，网页接管）
+    const handoff = () => {
+      try {
+        const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.splash;
+        if (h) h.postMessage('ready');
+      } catch (e) { /* 非原生环境忽略 */ }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      handoff();
+      setTimeout(close, native ? 300 : 460);
+    }));
+    setTimeout(close, native ? 2600 : 3200);
+  }
+
+  // 硬币图片预先取，进抛硬币页就能立刻显示
+  function prefetchCoin() {
+    ['assets/coin-front.png', 'assets/coin-back.png'].forEach(src => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
   }
 
   /* ---------- 抛硬币 ---------- */
@@ -305,6 +325,7 @@
     if (qs.get('coin') === '1') setTimeout(() => window.openCoin(), 300);
     if (qs.get('flip') === '1') setTimeout(() => { window.openCoin(); flipCoin(); }, 350);
     flickSplash();
+    setTimeout(prefetchCoin, 900);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

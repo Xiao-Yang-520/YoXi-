@@ -35,6 +35,7 @@ xcrun actool "$ROOT/ios/Assets.xcassets" \
 
 # 3. Info.plist 与图标信息合并
 cp "$ROOT/ios/Info.plist" "$BUNDLE/Info.plist"
+cp "$ROOT/ios/Resources/splash-icon.png" "$BUNDLE/splash-icon.png"
 python3 - "$BUNDLE/Info.plist" "$BUILD/asset-info.plist" <<'PY'
 import plistlib, sys
 info_path, asset_path = sys.argv[1], sys.argv[2]

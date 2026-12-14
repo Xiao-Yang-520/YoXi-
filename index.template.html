@@ -14,8 +14,8 @@
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
-  <div class="splash-top"></div>
-  <div class="splash-bottom">
+  <div class="splash-art" id="splashArt"></div>
+  <div class="splash-anchor">
     <div class="splash-brand">
       <span class="splash-icon">
         <svg viewBox="0 0 512 512" width="44" height="44">
@@ -154,12 +154,12 @@
   </div>
   <div class="coin-stage">
     <div class="coin" id="coin">
-      <div class="coin-face"><span>正</span></div>
-      <div class="coin-face coin-back"><span>反</span></div>
+      <div class="coin-face"><img src="assets/coin-front.png" alt="正面" draggable="false"></div>
+      <div class="coin-face coin-back"><img src="assets/coin-back.png" alt="反面" draggable="false"></div>
     </div>
     <span class="coin-shadow" id="coinShadow"></span>
+    <p class="coin-res" id="coinRes">点下面抛一次</p>
   </div>
-  <p class="coin-res" id="coinRes">点下面抛一次</p>
   <button class="btn coin-btn" id="coinGo">抛硬币</button>
 </div>
 

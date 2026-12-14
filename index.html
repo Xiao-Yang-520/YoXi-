@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="工具箱">
-<meta name="app-version" content="1.2.1">
-<meta name="app-build" content="202612142130">
+<meta name="app-version" content="1.2.2">
+<meta name="app-build" content="202612142255">
 <title>苹果工具箱</title>
 <style>/* ---------- base ---------- */
 :root{
@@ -256,24 +256,35 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 
 /* ---------- splash ---------- */
 .splash{
-  position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;
-  background:#0a0b0e;transition:opacity .45s var(--ease),transform .45s var(--ease);
+  position:fixed;inset:0;z-index:120;overflow:hidden;
+  background:#0a0b0e;
+  transition:opacity .38s var(--ease);
 }
-.splash.is-hidden{opacity:0;transform:scale(1.02);pointer-events:none}
-.splash-top{flex:1.02;position:relative;overflow:hidden;background:linear-gradient(168deg,#151a23 0%,#0e1116 58%,#0a0b0e 100%)}
-.splash-top::after{
+.splash.is-hidden{opacity:0;pointer-events:none}
+.splash::before{
   content:"";position:absolute;inset:0;
-  background:radial-gradient(88% 62% at 50% 18%,rgba(10,132,255,.13),transparent 70%);
+  background:linear-gradient(178deg,#151a23 0%,#0e1116 48%,#0a0b0e 100%);
 }
-.splash-bottom{flex:.98;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 24px 48px}
-.splash-brand{display:flex;align-items:center;gap:12px}
+.splash::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(94% 58% at 50% 17%,rgba(10,132,255,.13),transparent 68%);
+}
+/* 背景图位：用户给图后放在这里，未给时为空 */
+.splash-art{position:absolute;inset:0;background-position:center;background-size:cover;opacity:.92}
+.splash-anchor{
+  position:absolute;left:0;right:0;top:calc(50% + 118px);transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.splash-brand{display:flex;align-items:center;gap:12px;animation:splashBrandIn .5s var(--ease) both}
 .splash-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;overflow:hidden;animation:breathe 2.4s var(--ease) infinite}
 .splash-icon svg{width:44px;height:44px;display:block}
 .splash-name{font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
-.splash-bar{width:96px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:2px}
+.splash-bar{width:96px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;animation:splashBarIn .5s .1s var(--ease) both}
 .splash-bar i{display:block;height:100%;width:28%;border-radius:2px;background:rgba(245,246,248,.75);animation:creep 1.5s var(--ease) infinite}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.035);opacity:1}}
 @keyframes creep{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
+@keyframes splashBrandIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes splashBarIn{from{opacity:0}to{opacity:1}}
 
 /* ---------- coin ---------- */
 .coin-screen{
@@ -287,27 +298,29 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .coin-back{width:32px;height:32px;margin-left:-7px;display:grid;place-items:center;color:var(--blue);border-radius:50%}
 .coin-back svg{width:20px;height:20px}
 .coin-title{font-size:16px;font-weight:600;letter-spacing:-.01em}
-.coin-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;perspective:1000px}
+.coin-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1200px}
 .coin{
-  position:relative;width:176px;height:176px;transform-style:preserve-3d;
+  position:relative;width:196px;height:196px;transform-style:preserve-3d;
   transform:rotateY(0deg);will-change:transform;
 }
 .coin-face{
-  position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  background:radial-gradient(circle at 32% 26%,#f7e6b8 0%,#d9b469 42%,#b08a33 74%,#8a6a24 100%);
-  box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 -12px 26px rgba(0,0,0,.34),inset 0 8px 18px rgba(255,255,255,.22);
+  transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);
+  background:radial-gradient(circle at 34% 26%,#e9edf2 0%,#b9c1ca 46%,#8e979f 76%,#6d757d 100%);
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
 }
-.coin-face span{font-size:62px;font-weight:700;color:#4a3510;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.coin-face img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;
+  pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .coin-back{transform:rotateY(180deg)}
 .coin-shadow{
-  width:132px;height:16px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 72%);
-  filter:blur(2px);transition:opacity .3s var(--ease),transform .45s var(--ease);
+  width:132px;height:16px;border-radius:50%;margin-top:6px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.62),transparent 72%);
+  filter:blur(3px);transition:opacity .3s var(--ease),transform .45s var(--ease);
 }
-.coin-res{margin:6px 0 4px;text-align:center;font-size:15px;color:var(--ink-3);min-height:46px}
+.coin-res{margin:36px 0 0;text-align:center;font-size:15px;color:var(--ink-3);min-height:52px}
 .coin-res b{display:block;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
-.coin-btn{margin-top:16px}
+.coin-btn{margin-top:auto}
 
 /* ---------- changelog ---------- */
 .log{margin-top:6px}
@@ -329,8 +342,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
-  <div class="splash-top"></div>
-  <div class="splash-bottom">
+  <div class="splash-art" id="splashArt"></div>
+  <div class="splash-anchor">
     <div class="splash-brand">
       <span class="splash-icon">
         <svg viewBox="0 0 512 512" width="44" height="44">
@@ -380,7 +393,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <p>在 Safari 里点分享，选「添加到主屏幕」，就有全屏的独立图标，和原生应用一样。</p>
     </div>
 
-    <p class="foot" id="footNote">版本 1.2.1　·　本机运行</p>
+    <p class="foot" id="footNote">版本 1.2.2　·　本机运行</p>
   </section>
 
   <!-- 工具 -->
@@ -404,7 +417,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       </div>
       <div class="profile-text">
         <p class="name">苹果工具箱</p>
-        <p class="meta" id="profileVer">版本 1.2.1（202612142130）</p>
+        <p class="meta" id="profileVer">版本 1.2.2（202612142255）</p>
       </div>
     </div>
 
@@ -469,12 +482,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   </div>
   <div class="coin-stage">
     <div class="coin" id="coin">
-      <div class="coin-face"><span>正</span></div>
-      <div class="coin-face coin-back"><span>反</span></div>
+      <div class="coin-face"><img src="assets/coin-front.png" alt="正面" draggable="false"></div>
+      <div class="coin-face coin-back"><img src="assets/coin-back.png" alt="反面" draggable="false"></div>
     </div>
     <span class="coin-shadow" id="coinShadow"></span>
+    <p class="coin-res" id="coinRes">点下面抛一次</p>
   </div>
-  <p class="coin-res" id="coinRes">点下面抛一次</p>
   <button class="btn coin-btn" id="coinGo">抛硬币</button>
 </div>
 
@@ -490,7 +503,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   </div>
 </div>
 
-<script id="appMeta" type="application/json">{"version":"1.2.1","build":"202612142130","notes":["抛硬币改到独立页面：一枚会翻的硬币，转完告诉你是正是反","新增启动动画：上背景图、下图标加名字，出来后自动收","启动背景图先留空，等图来了直接填进去"],"changelog":[{"version":"1.2.1","date":"2026-12-14","notes":["抛硬币改成独立页面：点「抛硬币」进新界面，硬币翻转后显示正反面","新增启动动画：上半屏留作背景图，下半屏是图标加「苹果工具箱」","启动背景图暂时空着，图到手直接替换"]},{"version":"1.2.0","date":"2026-12-14","notes":["新增转盘：吃什么、喝什么、做什么，选项可以自己改","新增日期倒数：还有几天、过去几天、差几周","新增月供计算：等额本息和等额本金一起看","新增折扣计算：几折到手多少，也能从现价反推折扣","更新日志改成按版本分组，新版排在最上面"]},{"version":"1.1.0","date":"2026-12-14","notes":["启动提速：整页合成单文件，首屏从五六次请求降到一次","启动时不再自动下载更新，改由「检查更新」按需下载","版本号写进页面，打开就能看到，不用等网络","去掉 Service Worker 注册和多余资源请求"]},{"version":"1.0.5","date":"2026-12-14","notes":["弹层底部留白，按钮不再贴边","基础九个工具：随机密码、随机数、时间戳、Base64、单位换算、颜色、文字统计、身体质量、金额大写"]},{"version":"1.0.0","date":"2026-12-14","notes":["首版：首页、工具、我的三个页面，底部液态玻璃切换条","首页大时钟与常用工具入口","支持热更新：发现新版本按进度下载后刷新"]}]}</script>
+<script id="appMeta" type="application/json">{"version":"1.2.2","build":"202612142255","notes":["硬币换成真实的一元硬币正反面图片，不再手绘","启动页加进原生壳，点开就是启动图，不再先黑一下","启动图里的图标与名字位置与原生一致，交接不跳"],"changelog":[{"version":"1.2.2","date":"2026-12-14","notes":["硬币换成真实一元硬币图：正面数字、背面菊花，边缘不再有字跑出去","启动页做进原生壳：点开立刻是启动图，黑屏只在系统那一瞬间","原生启动图与网页启动页图标、名字位置对齐，交接不闪不跳","抛硬币按钮与硬币本体都可以点，连抛不卡","硬币图片提前预取，进抛硬币页立刻能显示"]},{"version":"1.2.1","date":"2026-12-14","notes":["抛硬币改成独立页面：点「抛硬币」进新界面，硬币翻转后显示正反面","新增启动动画：上半屏留作背景图，下半屏是图标加「苹果工具箱」","启动背景图暂时空着，图到手直接替换"]},{"version":"1.2.0","date":"2026-12-14","notes":["新增转盘：吃什么、喝什么、做什么，选项可以自己改","新增日期倒数：还有几天、过去几天、差几周","新增月供计算：等额本息和等额本金一起看","新增折扣计算：几折到手多少，也能从现价反推折扣","更新日志改成按版本分组，新版排在最上面"]},{"version":"1.1.0","date":"2026-12-14","notes":["启动提速：整页合成单文件，首屏从五六次请求降到一次","启动时不再自动下载更新，改由「检查更新」按需下载","版本号写进页面，打开就能看到，不用等网络","去掉 Service Worker 注册和多余资源请求"]},{"version":"1.0.5","date":"2026-12-14","notes":["弹层底部留白，按钮不再贴边","基础九个工具：随机密码、随机数、时间戳、Base64、单位换算、颜色、文字统计、身体质量、金额大写"]},{"version":"1.0.0","date":"2026-12-14","notes":["首版：首页、工具、我的三个页面，底部液态玻璃切换条","首页大时钟与常用工具入口","支持热更新：发现新版本按进度下载后刷新"]}]}</script>
 <script>/* 工具箱：每个工具的界面与逻辑都在这里 */
 (function () {
   const S = {
@@ -1561,16 +1574,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     if (!sp) return;
     const params = new URLSearchParams(location.search);
     if (params.get('hold') === 'splash') return;
+    // 原生壳是否已经在屏幕最上层画了同样的启动页
+    const native = !!window.__nativeSplash;
     let done = false;
     const close = () => {
       if (done || !document.body.contains(sp)) return;
       done = true;
       sp.classList.add('is-hidden');
-      setTimeout(() => sp.remove(), 520);
+      setTimeout(() => sp.remove(), 460);
     };
-    // 等首屏真正画出来再收，避免闪一下黑
-    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(close, 460)));
-    setTimeout(close, 3200);
+    // 首屏画出来后，通知原生壳可以交接（原生淡出，网页接管）
+    const handoff = () => {
+      try {
+        const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.splash;
+        if (h) h.postMessage('ready');
+      } catch (e) { /* 非原生环境忽略 */ }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      handoff();
+      setTimeout(close, native ? 300 : 460);
+    }));
+    setTimeout(close, native ? 2600 : 3200);
+  }
+
+  // 硬币图片预先取，进抛硬币页就能立刻显示
+  function prefetchCoin() {
+    ['assets/coin-front.png', 'assets/coin-back.png'].forEach(src => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
   }
 
   /* ---------- 抛硬币 ---------- */
@@ -1639,6 +1672,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     if (qs.get('coin') === '1') setTimeout(() => window.openCoin(), 300);
     if (qs.get('flip') === '1') setTimeout(() => { window.openCoin(); flipCoin(); }, 350);
     flickSplash();
+    setTimeout(prefetchCoin, 900);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
