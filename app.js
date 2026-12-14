@@ -1,0 +1,217 @@
+/* 壳层：下边栏、页面切换、时钟、弹层 */
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* ---------- 通用 UI ---------- */
+  const UI = {
+    html(str) {
+      const t = document.createElement('template');
+      t.innerHTML = str.trim();
+      return t.content;
+    },
+    toast(msg) {
+      let el = $('#toast');
+      if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.append(el); }
+      el.textContent = msg;
+      el.classList.add('on');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('on'), 1700);
+    },
+    async copy(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        UI.toast('已复制');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.append(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        UI.toast('已复制');
+      }
+    }
+  };
+  window.UI = UI;
+
+  /* ---------- 底部切换 ---------- */
+  const tabs = $$('.tab');
+  const indicator = $('#tabIndicator');
+  const pages = $$('.page');
+
+  function moveIndicator(idx) {
+    const bar = $('#tabbar');
+    const w = (bar.clientWidth - 14) / 3;
+    indicator.style.transform = `translateX(${7 + idx * w}px)`;
+  }
+
+  function switchTab(name) {
+    const idx = tabs.findIndex(t => t.dataset.tab === name);
+    if (idx < 0) return;
+    tabs.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+    moveIndicator(idx);
+    pages.forEach(p => {
+      const on = p.dataset.page === name;
+      p.classList.toggle('is-active', on);
+      if (on) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
+    });
+    $('#app').scrollIntoView({ block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+  window.addEventListener('resize', () => {
+    const idx = tabs.findIndex(t => t.classList.contains('is-active'));
+    moveIndicator(idx < 0 ? 0 : idx);
+  });
+  setTimeout(() => moveIndicator(tabs.findIndex(t => t.classList.contains('is-active'))), 40);
+
+  $$('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+
+  /* ---------- 时间 ---------- */
+  const WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  function greetOf(h) {
+    if (h < 5) return '夜深了';
+    if (h < 9) return '早上好';
+    if (h < 12) return '上午好';
+    if (h < 14) return '中午好';
+    if (h < 18) return '下午好';
+    if (h < 23) return '晚上好';
+    return '夜深了';
+  }
+  function tick() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    $('#clockHM').textContent = `${p(d.getHours())}:${p(d.getMinutes())}`;
+    $('#clockS').textContent = p(d.getSeconds());
+    $('#dateText').textContent = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日　${WEEK[d.getDay()]}`;
+    $('#greet').textContent = greetOf(d.getHours());
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- 工具列表 ---------- */
+  const QUICK = ['password', 'timestamp', 'rmb'];
+  function toolById(id) { return (window.TOOLS || []).find(t => t.id === id); }
+
+  function renderQuick() {
+    const box = $('#quickGrid');
+    box.innerHTML = '';
+    QUICK.forEach(id => {
+      const t = toolById(id); if (!t) return;
+      const b = document.createElement('button');
+      b.className = 'qcard';
+      b.innerHTML = `<span class="q-ico">${t.icon}</span><span class="q-name">${t.name}</span><span class="q-desc">${t.tag || ''}</span>`;
+      b.onclick = () => openTool(t);
+      box.append(b);
+    });
+  }
+
+  function renderTools() {
+    const box = $('#toolGrid');
+    box.innerHTML = '';
+    (window.TOOLS || []).forEach(t => {
+      const b = document.createElement('button');
+      b.className = 'tcard';
+      b.innerHTML = `<span class="t-ico">${t.icon}</span><span>${t.name}</span>`;
+      b.onclick = () => openTool(t);
+      box.append(b);
+    });
+  }
+
+  /* ---------- 工具弹层 ---------- */
+  const mask = $('#sheetMask'), sheet = $('#sheet'), sheetBody = $('#sheetBody');
+  let sheetTimer = null;
+
+  function openTool(tool) {
+    clearInterval(sheetTimer);
+    sheetBody.innerHTML = '';
+    const body = document.createElement('div');
+    sheetBody.append(body);
+    tool.render(body, UI);
+    mask.hidden = false; sheet.hidden = false;
+    sheet.classList.remove('is-out');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSheet() {
+    if (sheet.hidden) return;
+    clearInterval(sheetTimer);
+    sheet.classList.add('is-out');
+    setTimeout(() => {
+      sheet.hidden = true; mask.hidden = true;
+      sheet.classList.remove('is-out');
+      sheetBody.innerHTML = '';
+      document.body.style.overflow = '';
+    }, 220);
+  }
+  mask.addEventListener('click', closeSheet);
+  // 下拉关闭
+  let startY = 0, moved = 0;
+  const grab = $('#sheetGrab');
+  grab.addEventListener('touchstart', e => { startY = e.touches[0].clientY; moved = 0; sheet.style.transition = 'none'; }, { passive: true });
+  grab.addEventListener('touchmove', e => {
+    moved = Math.max(0, e.touches[0].clientY - startY);
+    sheet.style.transform = `translateY(${moved}px)`;
+  }, { passive: true });
+  grab.addEventListener('touchend', () => {
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+    if (moved > 90) closeSheet();
+  });
+
+  /* ---------- 我的 ---------- */
+  function fmtSize(bytes) {
+    if (!bytes) return '0 MB';
+    const mb = bytes / 1048576;
+    return mb >= 1 ? mb.toFixed(1) + ' MB' : (bytes / 1024).toFixed(0) + ' KB';
+  }
+  async function refreshCache() {
+    try {
+      const est = await navigator.storage.estimate();
+      $('#rowCacheSide').textContent = fmtSize(est.usage);
+    } catch { $('#rowCacheSide').textContent = '--'; }
+  }
+  refreshCache();
+
+  $('#rowCache').addEventListener('click', async () => {
+    try {
+      if (window.caches) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      localStorage.removeItem('asset-cache-v');
+      UI.toast('缓存已清理');
+      refreshCache();
+      setTimeout(() => location.reload(), 600);
+    } catch { UI.toast('清理失败，请重试'); }
+  });
+
+  $('#rowAbout').addEventListener('click', async () => {
+    const info = await (window.Updater ? Updater.info() : Promise.resolve(null));
+    const body = document.createElement('div');
+    body.append(UI.html(`
+      <h2>关于</h2>
+      <p class="sh-sub">苹果工具箱</p>
+      <div class="out">
+        <div class="kv"><span>版本</span><b>${info ? info.version : '--'}</b></div>
+        <div class="kv"><span>构建</span><b>${info ? info.build : '--'}</b></div>
+        <div class="kv"><span>更新方式</span><b>热更新</b></div>
+      </div>
+      <div class="field"><label>更新日志</label></div>
+      <div class="out" style="line-height:1.75">${info && info.notes ? info.notes.map(n => '· ' + n).join('<br>') : '暂无记录'}</div>
+      <p class="foot" style="margin-top:16px">所有计算都在本机完成，不收集任何数据</p>
+    `));
+    sheetBody.innerHTML = ''; sheetBody.append(body);
+    mask.hidden = false; sheet.hidden = false;
+    sheet.classList.remove('is-out');
+    document.body.style.overflow = 'hidden';
+  });
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    renderQuick();
+    renderTools();
+    if (window.Updater) Updater.init($('#footNote'), $('#profileVer'), $('#rowUpdate'), $('#rowUpdateSide'));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
