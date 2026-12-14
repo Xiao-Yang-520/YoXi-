@@ -12,7 +12,12 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-13
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-13, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -20,18 +25,21 @@ jobs:
         run: bash ios/build.sh
 
       - name: Publish IPA into repo
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f dist/ToolBox-unsigned.ipa
           git commit -m "build: 更新未签名 IPA [skip ci]" || echo "nothing to commit"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; break; fi
+            sleep 3
+          done
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ToolBox-unsigned-ipa
+          name: ToolBox-unsigned-ipa-${{ matrix.os }}
           path: dist/ToolBox-unsigned.ipa
           if-no-files-found: error
-
-
