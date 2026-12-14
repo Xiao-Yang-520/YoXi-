@@ -12,7 +12,12 @@ const tpl = read('index.template.html');
 const parts = {
   __VERSION__: version.version,
   __BUILD__: version.build,
-  __META__: JSON.stringify({ version: version.version, build: version.build, notes: version.notes || [] }),
+  __META__: JSON.stringify({
+    version: version.version,
+    build: version.build,
+    notes: version.notes || [],
+    changelog: version.changelog || []
+  }),
   __CSS__: read('app.css'),
   __TOOLS__: read('tools.js'),
   __UPDATER__: read('updater.js'),

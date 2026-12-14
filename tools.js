@@ -9,7 +9,11 @@
     palette: '<svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 0 0 0 15.6c1.4 0 2-.9 2-1.8 0-1.2-1-1.6-1-2.6 0-.8.7-1.4 1.6-1.4h1.6a3.6 3.6 0 0 0 3.6-3.6c0-3.4-3.5-6.2-7.8-6.2z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.15" fill="currentColor"/><circle cx="13.4" cy="8.4" r="1.15" fill="currentColor"/></svg>',
     text: '<svg viewBox="0 0 24 24"><path d="M5 6.6h14M5 12h9M5 17.4h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     body: '<svg viewBox="0 0 24 24"><circle cx="12" cy="6.4" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.6v6m0 0-3.2 4.2M12 15.6l3.2 4.2M7.6 11.4h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>',
-    cash: '<svg viewBox="0 0 24 24"><rect x="3.4" y="6.6" width="17.2" height="10.8" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.6 10v4M17.4 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+    cash: '<svg viewBox="0 0 24 24"><rect x="3.4" y="6.6" width="17.2" height="10.8" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.6 10v4M17.4 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    wheel: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.6v16.8M3.6 12h16.8M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24"><rect x="3.8" y="5.6" width="16.4" height="14.6" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 10.2h16.4M8.4 3.6v3.4M15.6 3.6v3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7.8 14h2M13.4 14h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    bank: '<svg viewBox="0 0 24 24"><path d="M3.8 10.2 12 5l8.2 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.8 10.6v7.2M10 10.6v7.2M14 10.6v7.2M18.2 10.6v7.2M3.6 19.6h16.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    tag: '<svg viewBox="0 0 24 24"><path d="M11.2 3.8H5.4a1.6 1.6 0 0 0-1.6 1.6v5.8c0 .42.17.83.47 1.13l7.4 7.4a1.6 1.6 0 0 0 2.26 0l5.8-5.8a1.6 1.6 0 0 0 0-2.26l-7.4-7.4a1.6 1.6 0 0 0-1.13-.47z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.3" cy="8.3" r="1.3" fill="currentColor"/></svg>'
   };
 
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -365,9 +369,321 @@
     body.querySelector('#mCopy').onclick = () => last ? ui.copy(last) : ui.toast('还没有可复制的结果');
   }
 
+  /* ---------- 10 转盘 ---------- */
+  function wheel(body, ui) {
+    const PRESETS = {
+      eat: ['火锅', '烧烤', '炒菜', '面食', '寿司', '汉堡', '粥粉面', '轻食'],
+      drink: ['美式', '拿铁', '奶茶', '果汁', '气泡水', '热茶'],
+      play: ['看电影', '散步', '打球', '逛街', '在家躺', '看书']
+    };
+    const COLORS = ['#1a6fd4', '#2f9e5c', '#c9762a', '#c53d5c', '#4f4bc4', '#2a8fae', '#9550bd', '#b99b2e'];
+
+    body.append(ui.html(`
+      <h2>转盘</h2>
+      <p class="sh-sub">吃什么、喝什么、干嘛去，交给它</p>
+      <div class="chips" id="wPresets">
+        <button class="chip on" data-p="eat">吃什么</button>
+        <button class="chip" data-p="drink">喝什么</button>
+        <button class="chip" data-p="play">做什么</button>
+      </div>
+      <div class="wheel-wrap">
+        <canvas class="wheel-canvas" id="wCanvas" width="520" height="520"></canvas>
+        <span class="wheel-ptr" aria-hidden="true"></span>
+      </div>
+      <div class="wheel-res" id="wRes"><span class="hint">点下面开始转</span></div>
+      <button class="btn" id="wGo">转一下</button>
+      <button class="btn-ghost" id="wEditBtn">改选项</button>
+      <div class="field" id="wEdit" hidden>
+        <label>每行一个选项，2 到 10 个</label>
+        <textarea class="input" id="wText" rows="6"></textarea>
+      </div>
+    `));
+
+    const canvas = body.querySelector('#wCanvas');
+    const res = body.querySelector('#wRes');
+    const ctx = canvas.getContext('2d');
+    const SIZE = 260, R = SIZE / 2 - 4, CX = SIZE / 2, CY = SIZE / 2;
+    const REDUCE = !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let opts = PRESETS.eat.slice();
+    let rot = -Math.PI / 2;
+    let spinning = false;
+
+    ctx.scale(2, 2);
+
+    function draw() {
+      const n = opts.length;
+      const step = Math.PI * 2 / n;
+      ctx.clearRect(0, 0, SIZE, SIZE);
+
+      for (let i = 0; i < n; i++) {
+        const a0 = rot + i * step;
+        const a1 = a0 + step;
+        ctx.beginPath();
+        ctx.moveTo(CX, CY);
+        ctx.arc(CX, CY, R, a0, a1);
+        ctx.closePath();
+        ctx.fillStyle = COLORS[i % COLORS.length];
+        ctx.globalAlpha = .92;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.save();
+        ctx.translate(CX, CY);
+        const mid = a0 + step / 2;
+        ctx.rotate(mid);
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fff';
+        const fs = n > 8 ? 11 : n > 6 ? 13 : 15;
+        ctx.font = `600 ${fs}px -apple-system,"PingFang SC",system-ui,sans-serif`;
+        const label = opts[i].length > 7 ? opts[i].slice(0, 7) : opts[i];
+        if (Math.cos(mid) < 0) {
+          ctx.rotate(Math.PI);
+          ctx.textAlign = 'left';
+          ctx.fillText(label, -(R - 13), 0);
+        } else {
+          ctx.textAlign = 'right';
+          ctx.fillText(label, R - 13, 0);
+        }
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,.16)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(CX, CY, 15, 0, Math.PI * 2);
+      ctx.fillStyle = '#12141a';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.18)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    function spin() {
+      if (spinning || opts.length < 2) return;
+      spinning = true;
+      res.innerHTML = '<span class="hint">转动中</span>';
+
+      const n = opts.length;
+      const step = Math.PI * 2 / n;
+      const idx = Math.floor(Math.random() * n);
+      const target = -Math.PI / 2 - (idx * step + step / 2);
+      let delta = (target - rot) % (Math.PI * 2);
+      if (delta < 0) delta += Math.PI * 2;
+      const turns = REDUCE ? 1 : 5 + Math.floor(Math.random() * 3);
+      const total = delta + turns * Math.PI * 2;
+      const from = rot;
+      const dur = REDUCE ? 500 : 2650;
+      const t0 = performance.now();
+
+      function frame(t) {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3.2);
+        rot = from + total * e;
+        draw();
+        if (p < 1) requestAnimationFrame(frame);
+        else {
+          rot = target;
+          draw();
+          spinning = false;
+          res.innerHTML = opts[idx];
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function syncText() { body.querySelector('#wText').value = opts.join('\n'); }
+
+    body.querySelector('#wGo').onclick = spin;
+    canvas.onclick = spin;
+
+    body.querySelector('#wPresets').onclick = e => {
+      const c = e.target.closest('.chip');
+      if (!c || spinning) return;
+      body.querySelectorAll('#wPresets .chip').forEach(x => x.classList.remove('on'));
+      c.classList.add('on');
+      opts = PRESETS[c.dataset.p].slice();
+      rot = -Math.PI / 2;
+      res.innerHTML = '<span class="hint">点下面开始转</span>';
+      syncText();
+      draw();
+    };
+
+    body.querySelector('#wEditBtn').onclick = () => {
+      const box = body.querySelector('#wEdit');
+      box.hidden = !box.hidden;
+      if (!box.hidden) syncText();
+    };
+
+    body.querySelector('#wText').addEventListener('input', e => {
+      const list = e.target.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 10);
+      if (list.length < 2) return;
+      opts = list;
+      rot = -Math.PI / 2;
+      res.innerHTML = '<span class="hint">选项已更新</span>';
+      draw();
+    });
+
+    syncText();
+    draw();
+  }
+
+  /* ---------- 11 日期倒数 ---------- */
+  function countdown(body, ui) {
+    const WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    const pad = n => String(n).padStart(2, '0');
+    const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+    body.append(ui.html(`
+      <h2>日期倒数</h2>
+      <p class="sh-sub">还有几天、过去几天，一眼看清</p>
+      <div class="chips" id="cdQuick">
+        <button class="chip" data-d="0">今天</button>
+        <button class="chip" data-d="1">明天</button>
+        <button class="chip" data-d="7">一周后</button>
+        <button class="chip" data-d="30">一个月后</button>
+      </div>
+      <div class="field"><label>目标日期</label><input class="input" type="date" id="cdDate"></div>
+      <div class="out" id="cdOut"><span class="hint">选个日期</span></div>
+    `));
+
+    const input = body.querySelector('#cdDate');
+    const out = body.querySelector('#cdOut');
+    const today = new Date();
+    input.value = iso(today);
+
+    const calc = () => {
+      if (!input.value) { out.innerHTML = '<span class="hint">选个日期</span>'; return; }
+      const t = new Date(input.value + 'T00:00:00');
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const diff = Math.round((t - now) / 86400000);
+      const abs = Math.abs(diff);
+      const weeks = Math.floor(abs / 7), days = abs % 7;
+      const word = diff === 0 ? '就是今天' : diff > 0 ? `还有 ${abs} 天` : `已过去 ${abs} 天`;
+      const tail = abs >= 7 ? `${weeks} 周${days ? ' 零 ' + days + ' 天' : ''}` : `${days} 天`;
+      out.innerHTML = `
+        <div class="big" style="color:${diff === 0 ? '#30d158' : diff > 0 ? '#5ac8fa' : 'rgba(245,246,248,.5)'}">${word}</div>
+        <div class="kv" style="margin-top:8px"><span>目标日期</span><b>${input.value}　${WEEK[t.getDay()]}</b></div>
+        <div class="kv"><span>相差</span><b>${tail}</b></div>
+        <div class="kv"><span>折算小时</span><b>${abs * 24} 小时</b></div>`;
+    };
+
+    body.querySelector('#cdQuick').onclick = e => {
+      const c = e.target.closest('.chip');
+      if (!c) return;
+      const d = new Date(); d.setDate(d.getDate() + Number(c.dataset.d));
+      input.value = iso(d);
+      calc();
+    };
+    input.addEventListener('input', calc);
+    calc();
+  }
+
+  /* ---------- 12 月供计算 ---------- */
+  function loan(body, ui) {
+    const fmt = n => (Math.round(n * 100) / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    body.append(ui.html(`
+      <h2>月供计算</h2>
+      <p class="sh-sub">等额本息与等额本金，都能看</p>
+      <div class="field"><label>贷款金额（元）</label><input class="input" id="lP" type="number" inputmode="decimal" value="1000000"></div>
+      <div class="row2">
+        <div class="field"><label>年利率（%）</label><input class="input" id="lR" type="number" inputmode="decimal" value="4.2" step="0.01"></div>
+        <div class="field"><label>年限（年）</label><input class="input" id="lY" type="number" inputmode="numeric" value="30"></div>
+      </div>
+      <div class="out" id="lOut"></div>
+    `));
+
+    const P = body.querySelector('#lP'), R = body.querySelector('#lR'), Y = body.querySelector('#lY');
+    const out = body.querySelector('#lOut');
+
+    const calc = () => {
+      const p = Number(P.value), rate = Number(R.value) / 100 / 12, years = Number(Y.value);
+      const n = Math.round(years * 12);
+      if (!p || p <= 0 || !n || n <= 0 || isNaN(rate)) { out.innerHTML = '<span class="hint">填入金额、利率、年限</span>'; return; }
+
+      let rows = '';
+      if (rate === 0) {
+        rows = `<div class="kv"><span>每月还款</span><b>${fmt(p / n)}</b></div>
+                <div class="kv"><span>总利息</span><b>0.00</b></div>`;
+      } else {
+        const f = Math.pow(1 + rate, n);
+        const m = p * rate * f / (f - 1);
+        const total = m * n;
+        const first = p / n + p * rate;
+        const last = p / n + (p / n) * rate;
+        const total2 = p * rate * (n + 1) / 2;
+        rows = `
+          <div class="kv"><span>等额本息 月供</span><b style="color:#5ac8fa">${fmt(m)}</b></div>
+          <div class="kv"><span>总利息</span><b>${fmt(total - p)}</b></div>
+          <div class="kv"><span>还款总额</span><b>${fmt(total)}</b></div>
+          <div class="kv"><span>等额本金 首月</span><b>${fmt(first)}</b></div>
+          <div class="kv"><span>等额本金 末月</span><b>${fmt(last)}</b></div>
+          <div class="kv"><span>等额本金 总利息</span><b>${fmt(total2)}</b></div>`;
+      }
+      out.innerHTML = rows + `<div class="hint" style="margin-top:10px">共 ${n} 期，结果仅供参考，以银行为准</div>`;
+    };
+
+    [P, R, Y].forEach(el => el.addEventListener('input', calc));
+    calc();
+  }
+
+  /* ---------- 13 折扣计算 ---------- */
+  function discount(body, ui) {
+    const fmt = n => (Math.round(n * 100) / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    body.append(ui.html(`
+      <h2>折扣计算</h2>
+      <p class="sh-sub">几折到手多少、省多少</p>
+      <div class="row2">
+        <div class="field"><label>原价（元）</label><input class="input" id="dP" type="number" inputmode="decimal" value="100"></div>
+        <div class="field"><label>折扣（折）</label><input class="input" id="dZ" type="number" inputmode="decimal" value="7.5" step="0.1"></div>
+      </div>
+      <div class="out" id="dOut"></div>
+      <div class="field"><label>反推：现价（元）</label><input class="input" id="dNow" type="number" inputmode="decimal" placeholder="填现价可算出实际折扣"></div>
+      <div class="out" id="dOut2"><span class="hint">填现价后自动算折扣</span></div>
+    `));
+
+    const P = body.querySelector('#dP'), Z = body.querySelector('#dZ'), NOW = body.querySelector('#dNow');
+    const out = body.querySelector('#dOut'), out2 = body.querySelector('#dOut2');
+
+    const calc = () => {
+      const p = Number(P.value), z = Number(Z.value);
+      if (!p || !z) { out.innerHTML = '<span class="hint">填入原价和折扣</span>'; return; }
+      const pay = p * z / 10;
+      const save = p - pay;
+      out.innerHTML = `
+        <div class="big" style="color:#5ac8fa">${fmt(pay)}</div>
+        <div class="kv" style="margin-top:8px"><span>省下</span><b style="color:#30d158">${fmt(save)}</b></div>
+        <div class="kv"><span>相当于</span><b>${(z * 10).toFixed(0)}% 价格</b></div>`;
+    };
+
+    const calcBack = () => {
+      const p = Number(P.value), now = Number(NOW.value);
+      if (!p || !now) { out2.innerHTML = '<span class="hint">填现价后自动算折扣</span>'; return; }
+      const z = now / p * 10;
+      out2.innerHTML = `
+        <div class="kv"><span>实际折扣</span><b>${(Math.round(z * 100) / 100)} 折</b></div>
+        <div class="kv"><span>实际降幅</span><b>${(Math.round((1 - now / p) * 1000) / 10)}%</b></div>`;
+    };
+
+    P.addEventListener('input', () => { calc(); calcBack(); });
+    Z.addEventListener('input', calc);
+    NOW.addEventListener('input', calcBack);
+    calc();
+  }
+
   window.TOOLS = [
     { id: 'password', name: '随机密码', tag: '安全', icon: S.key, c: '#0a84ff', render: passw },
+    { id: 'wheel', name: '转盘', tag: '决定', icon: S.wheel, c: '#ff375f', render: wheel },
     { id: 'random', name: '随机数', tag: '随手', icon: S.dice, c: '#5e5ce6', render: randomNum },
+    { id: 'countdown', name: '日期倒数', tag: '时间', icon: S.calendar, c: '#32ade6', render: countdown },
+    { id: 'discount', name: '折扣计算', tag: '购物', icon: S.tag, c: '#ff9f0a', render: discount },
+    { id: 'loan', name: '月供计算', tag: '房贷', icon: S.bank, c: '#30d158', render: loan },
     { id: 'timestamp', name: '时间戳', tag: '开发', icon: S.clock, c: '#32ade6', render: timestamp },
     { id: 'base64', name: 'Base64', tag: '编码', icon: S.code, c: '#30d158', render: base64 },
     { id: 'unit', name: '单位换算', tag: '日常', icon: S.ruler, c: '#ff9f0a', render: unit },

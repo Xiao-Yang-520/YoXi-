@@ -90,7 +90,7 @@
   setInterval(tick, 1000);
 
   /* ---------- 工具列表 ---------- */
-  const QUICK = ['password', 'timestamp', 'unit', 'rmb'];
+  const QUICK = ['wheel', 'countdown', 'discount', 'rmb'];
   function toolById(id) { return (window.TOOLS || []).find(t => t.id === id); }
   function tint(hex, a) {
     const n = parseInt(hex.slice(1), 16);
@@ -193,6 +193,9 @@
 
   $('#rowAbout').addEventListener('click', async () => {
     const info = await (window.Updater ? Updater.info() : Promise.resolve(null));
+    const logs = (info && info.changelog && info.changelog.length)
+      ? info.changelog
+      : [{ version: info ? info.version : '--', date: '', notes: info && info.notes ? info.notes : [] }];
     const body = document.createElement('div');
     body.append(UI.html(`
       <h2>关于</h2>
@@ -202,9 +205,15 @@
         <div class="kv"><span>构建</span><b>${info ? info.build : '--'}</b></div>
         <div class="kv"><span>更新方式</span><b>热更新</b></div>
       </div>
-      <div class="field"><label>更新日志</label></div>
-      <div class="out" style="line-height:1.75">${info && info.notes ? info.notes.map(n => '· ' + n).join('<br>') : '暂无记录'}</div>
-      <p class="foot" style="margin-top:16px">所有计算都在本机完成，不收集任何数据</p>
+      <p class="field" style="margin-bottom:0"><label style="margin:0">更新日志</label></p>
+      <div class="log">
+        ${logs.map(v => `
+          <div class="log-item">
+            <div class="log-head"><b>${v.version}</b>${v.date ? `<span>${v.date}</span>` : ''}</div>
+            <ul class="log-notes">${(v.notes || []).map(n => `<li>${n}</li>`).join('')}</ul>
+          </div>`).join('')}
+      </div>
+      <p class="foot" style="margin-top:18px">所有计算都在本机完成，不收集任何数据</p>
     `));
     sheetBody.innerHTML = ''; sheetBody.append(body);
     mask.hidden = false; sheet.hidden = false;
@@ -220,6 +229,8 @@
     if (window.Updater) Updater.init($('#footNote'), $('#profileVer'), $('#rowUpdate'), $('#rowUpdateSide'));
     const tid = new URLSearchParams(location.search).get('tool');
     if (tid) { const t = toolById(tid); if (t) setTimeout(() => openTool(t), 260); }
+    const sheetWant = new URLSearchParams(location.search).get('sheet');
+    if (sheetWant === 'about') setTimeout(() => $('#rowAbout').click(), 300);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
