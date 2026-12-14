@@ -1,7 +1,7 @@
 /* 工具箱：每个工具的界面与逻辑都在这里 */
 (function () {
   const S = {
-    key: '<svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.1 12H20M17 12v2.6M14.6 12v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    key: '<svg viewBox="0 0 24 24"><rect x="5.2" y="10.4" width="13.6" height="9.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.4 10.4V8.2a3.6 3.6 0 0 1 7.2 0v2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14v2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     dice: '<svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/></svg>',
     clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6V12l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>',
     code: '<svg viewBox="0 0 24 24"><path d="M8.4 8 5 12l3.4 4M15.6 8 19 12l-3.4 4M13.4 5.5l-2.8 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',

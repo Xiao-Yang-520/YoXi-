@@ -89,7 +89,7 @@
   setInterval(tick, 1000);
 
   /* ---------- 工具列表 ---------- */
-  const QUICK = ['password', 'timestamp', 'rmb'];
+  const QUICK = ['password', 'timestamp', 'unit', 'rmb'];
   function toolById(id) { return (window.TOOLS || []).find(t => t.id === id); }
 
   function renderQuick() {
