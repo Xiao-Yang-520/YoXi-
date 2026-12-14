@@ -269,13 +269,16 @@
     if (!coinScreen) return;
     coinScreen.hidden = false;
     document.body.style.overflow = 'hidden';
-    $('#coinRes').textContent = '点下面抛一次';
+    const r = $('#coinRes');
+    if (!coinBusy) r.textContent = '点下面抛一次';
   };
 
   function closeCoin() {
     if (!coinScreen) return;
     coinScreen.hidden = true;
-    document.body.style.overflow = '';
+    // 如果底下还压着工具弹层，滚动锁不能放开
+    const sheetOpen = sheet && !sheet.hidden;
+    document.body.style.overflow = sheetOpen ? 'hidden' : '';
   }
 
   function flipCoin() {
