@@ -91,6 +91,10 @@
   /* ---------- 工具列表 ---------- */
   const QUICK = ['password', 'timestamp', 'unit', 'rmb'];
   function toolById(id) { return (window.TOOLS || []).find(t => t.id === id); }
+  function tint(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+  }
 
   function renderQuick() {
     const box = $('#quickGrid');
@@ -99,7 +103,8 @@
       const t = toolById(id); if (!t) return;
       const b = document.createElement('button');
       b.className = 'qcard';
-      b.innerHTML = `<span class="q-ico">${t.icon}</span><span class="q-name">${t.name}</span><span class="q-desc">${t.tag || ''}</span>`;
+      b.innerHTML = `<span class="q-ico" style="background:${tint(t.c, .16)};color:${t.c}">${t.icon}</span>
+        <span class="q-name">${t.name}</span><span class="q-desc">${t.tag || ''}</span>`;
       b.onclick = () => openTool(t);
       box.append(b);
     });
@@ -111,7 +116,7 @@
     (window.TOOLS || []).forEach(t => {
       const b = document.createElement('button');
       b.className = 'tcard';
-      b.innerHTML = `<span class="t-ico">${t.icon}</span><span>${t.name}</span>`;
+      b.innerHTML = `<span class="t-ico" style="background:${tint(t.c, .15)};color:${t.c}">${t.icon}</span><span>${t.name}</span>`;
       b.onclick = () => openTool(t);
       box.append(b);
     });

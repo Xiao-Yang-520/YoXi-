@@ -366,14 +366,14 @@
   }
 
   window.TOOLS = [
-    { id: 'password', name: '随机密码', tag: '安全', icon: S.key, render: passw },
-    { id: 'random', name: '随机数', tag: '随手', icon: S.dice, render: randomNum },
-    { id: 'timestamp', name: '时间戳', tag: '开发', icon: S.clock, render: timestamp },
-    { id: 'base64', name: 'Base64', tag: '编码', icon: S.code, render: base64 },
-    { id: 'unit', name: '单位换算', tag: '日常', icon: S.ruler, render: unit },
-    { id: 'color', name: '颜色', tag: '设计', icon: S.palette, render: color },
-    { id: 'text', name: '文字统计', tag: '写作', icon: S.text, render: textStat },
-    { id: 'bmi', name: '身体质量', tag: '健康', icon: S.body, render: bmi },
-    { id: 'rmb', name: '金额大写', tag: '开票', icon: S.cash, render: rmb }
+    { id: 'password', name: '随机密码', tag: '安全', icon: S.key, c: '#0a84ff', render: passw },
+    { id: 'random', name: '随机数', tag: '随手', icon: S.dice, c: '#5e5ce6', render: randomNum },
+    { id: 'timestamp', name: '时间戳', tag: '开发', icon: S.clock, c: '#32ade6', render: timestamp },
+    { id: 'base64', name: 'Base64', tag: '编码', icon: S.code, c: '#30d158', render: base64 },
+    { id: 'unit', name: '单位换算', tag: '日常', icon: S.ruler, c: '#ff9f0a', render: unit },
+    { id: 'color', name: '颜色', tag: '设计', icon: S.palette, c: '#ff375f', render: color },
+    { id: 'text', name: '文字统计', tag: '写作', icon: S.text, c: '#bf5af2', render: textStat },
+    { id: 'bmi', name: '身体质量', tag: '健康', icon: S.body, c: '#64d2ff', render: bmi },
+    { id: 'rmb', name: '金额大写', tag: '开票', icon: S.cash, c: '#ffd60a', render: rmb }
   ];
 })();
