@@ -1281,7 +1281,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       localStorage.setItem(KEY, m.build);
       localStorage.setItem('app-version', m.version || '');
       setProgress(1, '更新完成，即将刷新');
-      setTimeout(() => location.reload(), 620);
+      setTimeout(() => {
+        // 带上新的版本号，绕开 Pages 的十分钟缓存，确保刷新看到的是新版
+        location.replace(location.pathname + '?v=' + encodeURIComponent(m.build));
+      }, 620);
     } catch (e) {
       setProgress(0, '下载失败，请检查网络');
       el('updText').textContent = '下载失败，请检查网络后重试';
