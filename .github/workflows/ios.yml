@@ -1,0 +1,35 @@
+name: build-ipa
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build unsigned IPA
+        run: bash ios/build.sh
+
+      - name: Publish IPA into repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f dist/ToolBox-unsigned.ipa
+          git commit -m "build: 更新未签名 IPA [skip ci]" || echo "nothing to commit"
+          git push
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ToolBox-unsigned-ipa
+          path: dist/ToolBox-unsigned.ipa
+          if-no-files-found: error
