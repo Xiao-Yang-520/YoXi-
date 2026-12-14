@@ -19,6 +19,7 @@ xcrun --sdk iphoneos swiftc \
   -sdk "$SDK" \
   -target arm64-apple-ios14.0 \
   -O \
+  -parse-as-library \
   -module-name "$APP_NAME" \
   -o "$BUNDLE/$APP_NAME" \
   "$ROOT/ios/Sources/App.swift"
