@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -33,3 +33,4 @@ jobs:
           name: ToolBox-unsigned-ipa
           path: dist/ToolBox-unsigned.ipa
           if-no-files-found: error
+
