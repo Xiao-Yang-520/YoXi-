@@ -94,7 +94,7 @@
       out.textContent = a + Math.floor(Math.random() * (b - a + 1));
     };
     body.querySelector('#rCoin').onclick = () => {
-      out.textContent = Math.random() < .5 ? '正面' : '反面';
+      if (window.openCoin) window.openCoin();
     };
   }
 

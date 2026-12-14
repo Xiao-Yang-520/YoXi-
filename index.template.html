@@ -13,6 +13,31 @@
 <style>__CSS__</style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-top"></div>
+  <div class="splash-bottom">
+    <div class="splash-brand">
+      <span class="splash-icon">
+        <svg viewBox="0 0 512 512" width="44" height="44">
+          <defs>
+            <linearGradient id="sp-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2430"/><stop offset="1" stop-color="#0a0d12"/></linearGradient>
+            <linearGradient id="sp-gly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ec8ff"/><stop offset="1" stop-color="#0a84ff"/></linearGradient>
+            <linearGradient id="sp-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="118" fill="url(#sp-bg)"/>
+          <rect width="512" height="512" rx="118" fill="url(#sp-gloss)"/>
+          <g fill="none" stroke="url(#sp-gly)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M186 178a52 52 0 0 1 52-52h36a52 52 0 0 1 52 52v156a52 52 0 0 1-52 52h-36a52 52 0 0 1-52-52z"/>
+            <path d="M232 214h48M232 262h34M232 310h44"/>
+          </g>
+        </svg>
+      </span>
+      <span class="splash-name">苹果工具箱</span>
+    </div>
+    <div class="splash-bar"><i></i></div>
+  </div>
+</div>
+
 <div class="ambient" aria-hidden="true">
   <span class="ambient-a"></span>
   <span class="ambient-b"></span>
@@ -118,6 +143,24 @@
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-grab" id="sheetGrab"></div>
   <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div class="coin-screen" id="coinScreen" hidden>
+  <div class="coin-head">
+    <button class="coin-back" id="coinBack" aria-label="返回">
+      <svg viewBox="0 0 24 24"><path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="coin-title">抛硬币</span>
+  </div>
+  <div class="coin-stage">
+    <div class="coin" id="coin">
+      <div class="coin-face"><span>正</span></div>
+      <div class="coin-face coin-back"><span>反</span></div>
+    </div>
+    <span class="coin-shadow" id="coinShadow"></span>
+  </div>
+  <p class="coin-res" id="coinRes">点下面抛一次</p>
+  <button class="btn coin-btn" id="coinGo">抛硬币</button>
 </div>
 
 <div class="upd-mask" id="updMask" hidden>

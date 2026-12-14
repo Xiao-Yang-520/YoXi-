@@ -221,16 +221,90 @@
     document.body.style.overflow = 'hidden';
   });
 
+  /* ---------- 启动动画 ---------- */
+  function flickSplash() {
+    const sp = document.getElementById('splash');
+    if (!sp) return;
+    const params = new URLSearchParams(location.search);
+    if (params.get('hold') === 'splash') return;
+    let done = false;
+    const close = () => {
+      if (done || !document.body.contains(sp)) return;
+      done = true;
+      sp.classList.add('is-hidden');
+      setTimeout(() => sp.remove(), 520);
+    };
+    // 等首屏真正画出来再收，避免闪一下黑
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(close, 460)));
+    setTimeout(close, 3200);
+  }
+
+  /* ---------- 抛硬币 ---------- */
+  const coinScreen = $('#coinScreen');
+  const coinEl = $('#coin');
+  let coinRot = 0;
+  let coinBusy = false;
+
+  window.openCoin = function () {
+    if (!coinScreen) return;
+    coinScreen.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#coinRes').textContent = '点下面抛一次';
+  };
+
+  function closeCoin() {
+    if (!coinScreen) return;
+    coinScreen.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function flipCoin() {
+    if (coinBusy || !coinEl) return;
+    coinBusy = true;
+    const res = $('#coinRes'), shadow = $('#coinShadow');
+    const back = Math.random() < 0.5;
+
+    res.textContent = '抛起来了';
+    shadow.style.opacity = '.4';
+    shadow.style.transform = 'scale(.78)';
+
+    const cur = ((coinRot % 360) + 360) % 360;
+    const want = back ? 180 : 0;
+    const add = (want - cur + 360) % 360;
+    const turns = 4 + Math.floor(Math.random() * 3);
+    const finalRot = coinRot + turns * 360 + add;
+
+    coinEl.style.transition = 'transform 2.5s cubic-bezier(.22,.74,.24,1)';
+    coinEl.style.transform = `rotateY(${finalRot}deg)`;
+    coinRot = finalRot;
+
+    setTimeout(() => {
+      res.innerHTML = `<b>${back ? '反面' : '正面'}</b>再来一次`;
+      shadow.style.opacity = '1';
+      shadow.style.transform = 'scale(1)';
+      coinBusy = false;
+    }, 2560);
+  }
+
+  if (coinScreen) {
+    $('#coinGo').addEventListener('click', flipCoin);
+    coinEl.addEventListener('click', flipCoin);
+    $('#coinBack').addEventListener('click', closeCoin);
+  }
+
   /* ---------- 启动 ---------- */
   function boot() {
     renderQuick();
     const want = (location.hash || '').replace('#', '');
     if (want && ['home', 'tools', 'me'].includes(want)) switchTab(want);
     if (window.Updater) Updater.init($('#footNote'), $('#profileVer'), $('#rowUpdate'), $('#rowUpdateSide'));
-    const tid = new URLSearchParams(location.search).get('tool');
+    const qs = new URLSearchParams(location.search);
+    const tid = qs.get('tool');
     if (tid) { const t = toolById(tid); if (t) setTimeout(() => openTool(t), 260); }
-    const sheetWant = new URLSearchParams(location.search).get('sheet');
-    if (sheetWant === 'about') setTimeout(() => $('#rowAbout').click(), 300);
+    if (qs.get('sheet') === 'about') setTimeout(() => $('#rowAbout').click(), 300);
+    if (qs.get('coin') === '1') setTimeout(() => window.openCoin(), 300);
+    if (qs.get('flip') === '1') setTimeout(() => { window.openCoin(); flipCoin(); }, 350);
+    flickSplash();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -242,6 +242,61 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .wheel-res{margin-top:14px;text-align:center;min-height:36px;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .wheel-res .hint{font-size:13px;font-weight:400;letter-spacing:0;color:var(--ink-3)}
 
+/* ---------- splash ---------- */
+.splash{
+  position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;
+  background:#0a0b0e;transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+.splash.is-hidden{opacity:0;transform:scale(1.02);pointer-events:none}
+.splash-top{flex:1.02;position:relative;overflow:hidden;background:linear-gradient(168deg,#151a23 0%,#0e1116 58%,#0a0b0e 100%)}
+.splash-top::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(88% 62% at 50% 18%,rgba(10,132,255,.13),transparent 70%);
+}
+.splash-bottom{flex:.98;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 24px 48px}
+.splash-brand{display:flex;align-items:center;gap:12px}
+.splash-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;overflow:hidden;animation:breathe 2.4s var(--ease) infinite}
+.splash-icon svg{width:44px;height:44px;display:block}
+.splash-name{font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.splash-bar{width:96px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:2px}
+.splash-bar i{display:block;height:100%;width:28%;border-radius:2px;background:rgba(245,246,248,.75);animation:creep 1.5s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.035);opacity:1}}
+@keyframes creep{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
+
+/* ---------- coin ---------- */
+.coin-screen{
+  position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(26px + var(--safe-b));
+  background:radial-gradient(120% 76% at 50% 4%,#191d26 0%,#0d0f13 52%,#0a0b0e 100%);
+  animation:coinIn .3s var(--ease) both;
+}
+@keyframes coinIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+.coin-head{display:flex;align-items:center;gap:8px;height:40px}
+.coin-back{width:32px;height:32px;margin-left:-7px;display:grid;place-items:center;color:var(--blue);border-radius:50%}
+.coin-back svg{width:20px;height:20px}
+.coin-title{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.coin-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;perspective:1000px}
+.coin{
+  position:relative;width:176px;height:176px;transform-style:preserve-3d;
+  transform:rotateY(0deg);will-change:transform;
+}
+.coin-face{
+  position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:radial-gradient(circle at 32% 26%,#f7e6b8 0%,#d9b469 42%,#b08a33 74%,#8a6a24 100%);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 -12px 26px rgba(0,0,0,.34),inset 0 8px 18px rgba(255,255,255,.22);
+}
+.coin-face span{font-size:62px;font-weight:700;color:#4a3510;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.coin-back{transform:rotateY(180deg)}
+.coin-shadow{
+  width:132px;height:16px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 72%);
+  filter:blur(2px);transition:opacity .3s var(--ease),transform .45s var(--ease);
+}
+.coin-res{margin:6px 0 4px;text-align:center;font-size:15px;color:var(--ink-3);min-height:46px}
+.coin-res b{display:block;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
+.coin-btn{margin-top:16px}
+
 /* ---------- changelog ---------- */
 .log{margin-top:6px}
 .log-item{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -257,3 +312,4 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   #app{padding-top:36px}
   .clock{font-size:76px}
 }
+
