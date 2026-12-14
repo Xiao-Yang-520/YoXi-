@@ -218,6 +218,8 @@
     const want = (location.hash || '').replace('#', '');
     if (want && ['home', 'tools', 'me'].includes(want)) switchTab(want);
     if (window.Updater) Updater.init($('#footNote'), $('#profileVer'), $('#rowUpdate'), $('#rowUpdateSide'));
+    const tid = new URLSearchParams(location.search).get('tool');
+    if (tid) { const t = toolById(tid); if (t) setTimeout(() => openTool(t), 260); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
