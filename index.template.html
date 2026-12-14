@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0a0b0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="工具箱">
+<meta name="app-version" content="__VERSION__">
+<meta name="app-build" content="__BUILD__">
+<title>苹果工具箱</title>
+<style>__CSS__</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <span class="ambient-a"></span>
+  <span class="ambient-b"></span>
+</div>
+
+<main id="app">
+  <!-- 首页 -->
+  <section class="page is-active" data-page="home">
+    <header class="home-head">
+      <p class="greet" id="greet">你好</p>
+      <div class="clock" id="clock">
+        <span id="clockHM">--:--</span><span class="sec" id="clockS">--</span>
+      </div>
+      <p class="date" id="dateText">--</p>
+    </header>
+
+    <div class="section-title"><span>常用工具</span><button class="link" data-goto="tools">全部</button></div>
+    <div class="quick-grid" id="quickGrid"></div>
+
+    <div class="glass note">
+      <div class="note-top">
+        <svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6v5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M12 16.1h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>小提示</span>
+      </div>
+      <p>在 Safari 里点分享，选「添加到主屏幕」，就有全屏的独立图标，和原生应用一样。</p>
+    </div>
+
+    <p class="foot" id="footNote">版本 __VERSION__　·　本机运行</p>
+  </section>
+
+  <!-- 工具 -->
+  <section class="page" data-page="tools">
+    <header class="page-head">
+      <h1>工具</h1>
+      <p class="sub">随手能用的日常小工具</p>
+    </header>
+    <div class="tool-grid" id="toolGrid"></div>
+  </section>
+
+  <!-- 我的 -->
+  <section class="page" data-page="me">
+    <header class="page-head">
+      <h1>我的</h1>
+    </header>
+
+    <div class="glass profile">
+      <div class="avatar">
+        <svg viewBox="0 0 48 48"><defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ac8fa"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#av)"/><path d="M16 30l3.2-8.4a3 3 0 0 1 2.8-1.9h4a3 3 0 0 1 2.8 1.9L32 30" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M20.6 26.2h6.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="profile-text">
+        <p class="name">苹果工具箱</p>
+        <p class="meta" id="profileVer">版本 __VERSION__（__BUILD__）</p>
+      </div>
+    </div>
+
+    <div class="glass list">
+      <button class="row" id="rowUpdate">
+        <span class="row-ico">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 4.5V9h-4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="row-main">检查更新</span>
+        <span class="row-side" id="rowUpdateSide">当前为最新</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="row" id="rowCache">
+        <span class="row-ico">
+          <svg viewBox="0 0 24 24"><path d="M4 7.5h16M6.5 7.5V19a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V7.5M10 11v6m4-6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <span class="row-main">清理本地缓存</span>
+        <span class="row-side" id="rowCacheSide">--</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="row" id="rowAbout">
+        <span class="row-ico">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 11v5.5M12 7.8v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="row-main">关于与更新日志</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <p class="foot">本地运行，不上传任何数据</p>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <span class="tab-indicator" id="tabIndicator"></span>
+  <button class="tab is-active" data-tab="home">
+    <svg viewBox="0 0 24 24" class="tab-ico"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>首页</span>
+  </button>
+  <button class="tab" data-tab="tools">
+    <svg viewBox="0 0 24 24" class="tab-ico"><rect x="4.2" y="4.2" width="6.4" height="6.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.4" y="4.2" width="6.4" height="6.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4.2" y="13.4" width="6.4" height="6.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.4" y="13.4" width="6.4" height="6.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    <span>工具</span>
+  </button>
+  <button class="tab" data-tab="me">
+    <svg viewBox="0 0 24 24" class="tab-ico"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>我的</span>
+  </button>
+</nav>
+
+<div class="sheet-mask" id="sheetMask" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-grab" id="sheetGrab"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div class="upd-mask" id="updMask" hidden>
+  <div class="upd-card">
+    <div class="upd-head">
+      <span class="upd-title" id="updTitle">正在更新</span>
+      <span class="upd-ver" id="updVer"></span>
+    </div>
+    <div class="bar"><span class="bar-fill" id="updBar"></span></div>
+    <p class="upd-text" id="updText">准备中…</p>
+    <button class="btn-ghost" id="updClose" hidden>关闭</button>
+  </div>
+</div>
+
+<script id="appMeta" type="application/json">__META__</script>
+<script>__TOOLS__</script>
+<script>__UPDATER__</script>
+<script>__APP__</script>
+</body>
+</html>

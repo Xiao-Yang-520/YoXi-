@@ -53,6 +53,7 @@
       p.classList.toggle('is-active', on);
       if (on) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
     });
+    if (name === 'tools' && !$('#toolGrid').childElementCount) renderTools();
     if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -214,7 +215,6 @@
   /* ---------- 启动 ---------- */
   function boot() {
     renderQuick();
-    renderTools();
     const want = (location.hash || '').replace('#', '');
     if (want && ['home', 'tools', 'me'].includes(want)) switchTab(want);
     if (window.Updater) Updater.init($('#footNote'), $('#profileVer'), $('#rowUpdate'), $('#rowUpdateSide'));
