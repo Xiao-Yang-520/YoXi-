@@ -53,7 +53,7 @@
       p.classList.toggle('is-active', on);
       if (on) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
     });
-    $('#app').scrollIntoView({ block: 'start' });
+    if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -210,6 +210,8 @@
   function boot() {
     renderQuick();
     renderTools();
+    const want = (location.hash || '').replace('#', '');
+    if (want && ['home', 'tools', 'me'].includes(want)) switchTab(want);
     if (window.Updater) Updater.init($('#footNote'), $('#profileVer'), $('#rowUpdate'), $('#rowUpdateSide'));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
