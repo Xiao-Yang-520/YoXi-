@@ -255,7 +255,7 @@
       if (native) { setTimeout(close, 260); return; }
 
       // 独立打开（Safari / 加到主屏幕）：自己走一遍 3 秒倒计时
-      if (skipBtn) skipBtn.addEventListener('click', close);
+      // 跳过按钮只做显示，不接受点击，必须等秒数走完
       timer = setInterval(() => {
         left -= 1;
         if (skipTxt) skipTxt.textContent = left > 0 ? '跳过 ' + left : '跳过';

@@ -275,6 +275,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   color:rgba(255,255,255,.94);font-size:13px;font-weight:500;letter-spacing:.01em;
   font-variant-numeric:tabular-nums;
+  pointer-events:none;   /* 只显示倒计时，点了不生效 */
 }
 .splash-foot{
   position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);

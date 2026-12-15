@@ -68,7 +68,8 @@ final class SplashView: UIView {
         skipButton.layer.cornerRadius = 16
         skipButton.clipsToBounds = true
         skipButton.contentEdgeInsets = UIEdgeInsets(top: 0, left: 14, bottom: 0, right: 14)
-        skipButton.addTarget(self, action: #selector(tapSkip), for: .touchUpInside)
+        // 只做倒计时显示，不接受点击：必须等秒数走完自动进入
+        skipButton.isUserInteractionEnabled = false
 
         [art, shade, foot, skipButton].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
@@ -148,12 +149,8 @@ final class SplashView: UIView {
 
     func stopTimer() { timer?.invalidate(); timer = nil }
 
-    func markCountdownDone() { countdownDone = true }
-
     @objc private func tapSkip() {
-        stopTimer()
-        countdownDone = true
-        owner?.splashSkipTapped()
+        // 保留入口但不响应点击：跳过只由倒计时结束触发
     }
 
     static func bundleImage(_ name: String) -> UIImage? {
