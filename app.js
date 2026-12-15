@@ -222,32 +222,49 @@
   });
 
   /* ---------- 启动动画 ---------- */
+  // 启动页：整屏星空 + 底部图标与名字 + 右上角 3 秒跳过倒计时
   function flickSplash() {
     const sp = document.getElementById('splash');
     if (!sp) return;
     const params = new URLSearchParams(location.search);
     if (params.get('hold') === 'splash') return;
-    // 原生壳是否已经在屏幕最上层画了同样的启动页
-    const native = !!window.__nativeSplash;
-    let done = false;
+
+    const native = !!window.__nativeSplash;   // 原生壳在上面盖了同一张启动图
+    const skipBtn = document.getElementById('splashSkip');
+    const skipTxt = document.getElementById('splashSkipTxt');
+    let done = false, left = 3, timer = null;
+
     const close = () => {
-      if (done || !document.body.contains(sp)) return;
+      if (done) return;
       done = true;
+      if (timer) clearInterval(timer);
       sp.classList.add('is-hidden');
-      setTimeout(() => sp.remove(), 460);
+      setTimeout(() => { if (document.body.contains(sp)) sp.remove(); }, 420);
     };
-    // 首屏画出来后，通知原生壳可以交接（原生淡出，网页接管）
     const handoff = () => {
       try {
         const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.splash;
         if (h) h.postMessage('ready');
       } catch (e) { /* 非原生环境忽略 */ }
     };
+
     requestAnimationFrame(() => requestAnimationFrame(() => {
+      // 通知原生壳网页已就绪；3 秒倒计时由原生那边显示
       handoff();
-      setTimeout(close, native ? 300 : 460);
+      // 原生环境：网页层立刻让位给原生，避免两层倒计时
+      if (native) { setTimeout(close, 260); return; }
+
+      // 独立打开（Safari / 加到主屏幕）：自己走一遍 3 秒倒计时
+      if (skipBtn) skipBtn.addEventListener('click', close);
+      timer = setInterval(() => {
+        left -= 1;
+        if (skipTxt) skipTxt.textContent = left > 0 ? '跳过 ' + left : '跳过';
+        if (left <= 0) close();
+      }, 1000);
     }));
-    setTimeout(close, native ? 2600 : 3200);
+
+    // 兜底
+    setTimeout(close, native ? 3000 : 3600);
   }
 
   // 硬币图片预先取，进抛硬币页就能立刻显示

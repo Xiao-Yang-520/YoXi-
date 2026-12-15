@@ -18,7 +18,7 @@ const parts = {
     notes: version.notes || [],
     changelog: version.changelog || []
   }),
-  __CSS__: read('app.css'),
+  __CSS__: read('app.css') + '\n' + read('splash-art.css'),
   __TOOLS__: read('tools.js'),
   __UPDATER__: read('updater.js'),
   __APP__: read('app.js')

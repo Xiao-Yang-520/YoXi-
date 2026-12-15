@@ -15,10 +15,12 @@
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-art" id="splashArt"></div>
-  <div class="splash-anchor">
-    <div class="splash-brand">
+  <div class="splash-shade"></div>
+  <button class="splash-skip" id="splashSkip" type="button"><span id="splashSkipTxt">跳过 3</span></button>
+  <div class="splash-foot">
+    <span class="splash-brand">
       <span class="splash-icon">
-        <svg viewBox="0 0 512 512" width="44" height="44">
+        <svg viewBox="0 0 512 512" width="52" height="52">
           <defs>
             <linearGradient id="sp-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2430"/><stop offset="1" stop-color="#0a0d12"/></linearGradient>
             <linearGradient id="sp-gly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ec8ff"/><stop offset="1" stop-color="#0a84ff"/></linearGradient>
@@ -33,8 +35,7 @@
         </svg>
       </span>
       <span class="splash-name">苹果工具箱</span>
-    </div>
-    <div class="splash-bar"><i></i></div>
+    </span>
   </div>
 </div>
 
@@ -172,6 +173,21 @@
     <div class="bar"><span class="bar-fill" id="updBar"></span></div>
     <p class="upd-text" id="updText">准备中…</p>
     <button class="btn-ghost" id="updClose" hidden>关闭</button>
+  </div>
+</div>
+
+<div class="upd-mask" id="verMask" hidden>
+  <div class="upd-card ver-card">
+    <div class="ver-top">
+      <span class="ver-badge">新版本</span>
+      <span class="ver-no" id="verNo"></span>
+    </div>
+    <h3 class="ver-title">发现新版本</h3>
+    <p class="ver-sub">可以直接在软件里下载安装包，不用回仓库找。</p>
+    <ul class="ver-list" id="verList"></ul>
+    <button class="btn" id="verIPA">下载安装包</button>
+    <button class="btn-ghost" id="verHot">仅更新界面</button>
+    <button class="ver-later" id="verLater">以后再说</button>
   </div>
 </div>
 

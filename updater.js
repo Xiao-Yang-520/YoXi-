@@ -33,6 +33,59 @@
 
   function toast(msg) { if (window.UI && UI.toast) UI.toast(msg); }
 
+  /* ---------- 发现新版本：软件内直接下载安装包 ---------- */
+  const IPA_PATH = 'dist/ToolBox-unsigned.ipa';
+  let shownFor = '';
+
+  function ipaURL(m) {
+    return new URL(IPA_PATH + '?c=' + encodeURIComponent(m.build || Date.now()), location.href).href;
+  }
+
+  function notes(m) {
+    if (Array.isArray(m.notes) && m.notes.length) return m.notes;
+    const first = (m.changelog || [])[0];
+    return (first && first.notes) || [];
+  }
+
+  function openCard(m) {
+    const mask = el('verMask');
+    if (!mask) return;
+    if (shownFor === m.build) { mask.hidden = false; return; }
+    shownFor = m.build;
+    el('verNo').textContent = (m.version || '') + '　' + (m.build || '');
+    const ul = el('verList');
+    ul.innerHTML = '';
+    notes(m).forEach(t => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      ul.append(li);
+    });
+    mask.hidden = false;
+  }
+
+  function closeCard() { el('verMask').hidden = true; }
+
+  function downloadIPA(m) {
+    const url = ipaURL(m);
+    const name = '苹果工具箱-' + (m.version || '新版本') + '-未签名.ipa';
+    const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.update;
+    if (handler) {
+      closeCard();
+      toast('开始下载安装包');
+      handler.postMessage({ type: 'ipa', url: url, name: name });
+    } else {
+      // 非原生环境：交给系统浏览器下载
+      location.href = url;
+    }
+  }
+
+  function bindCard() {
+    const ipa = el('verIPA'), hot = el('verHot'), later = el('verLater');
+    if (ipa) ipa.addEventListener('click', () => { const m = remote; if (m) downloadIPA(m); });
+    if (hot) hot.addEventListener('click', () => { const m = remote; closeCard(); if (m) apply(m); });
+    if (later) later.addEventListener('click', closeCard);
+  }
+
   function show() {
     el('updMask').hidden = false;
     el('updBar').style.width = '0%';
@@ -98,6 +151,7 @@
       localStorage.setItem(KEY, META_BUILD);
 
       el('updClose').addEventListener('click', () => { hide(); busy = false; });
+      bindCard();
 
       if (row) {
         row.addEventListener('click', async () => {
@@ -116,19 +170,25 @@
             return;
           }
           if (rowSide) rowSide.textContent = '发现 ' + (m.version || '新版本');
-          apply(m);
+          openCard(m);
         });
       }
 
       // 静默检查：等页面彻底跑完再问，绝不参与首屏
       const silent = () => {
         fetchMeta().then(m => {
-          if (!m || !rowSide) return;
-          rowSide.textContent = m.build === META_BUILD ? '当前为最新' : '有新版本';
+          if (!m) return;
+          if (rowSide) rowSide.textContent = m.build === META_BUILD ? '当前为最新' : '有新版本';
+          if (m.build === META_BUILD) return;
+          // 有新版本：给一张卡片，软件里就能下安装包
+          const seen = sessionStorage.getItem('verPrompt');
+          if (seen === m.build) return;
+          sessionStorage.setItem('verPrompt', m.build);
+          openCard(m);
         });
       };
-      if (document.readyState === 'complete') setTimeout(silent, 1500);
-      else window.addEventListener('load', () => setTimeout(silent, 1500));
+      if (document.readyState === 'complete') setTimeout(silent, 2600);
+      else window.addEventListener('load', () => setTimeout(silent, 2600));
     },
 
     check() {

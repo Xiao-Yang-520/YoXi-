@@ -221,6 +221,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .bar-fill{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#0a84ff,#5ac8fa);transition:width .3s var(--ease)}
 .upd-text{margin-top:11px;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 
+/* 发现新版本卡片 */
+.ver-card{padding:20px 20px 14px}
+.ver-top{display:flex;align-items:center;gap:8px}
+.ver-badge{font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:7px;background:rgba(10,132,255,.16);color:#5ac8fa}
+.ver-no{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ver-title{margin:12px 0 0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.ver-sub{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.ver-list{margin:13px 0 2px;padding:0 0 0 4px;list-style:none;max-height:212px;overflow:auto;-webkit-overflow-scrolling:touch}
+.ver-list li{position:relative;padding-left:14px;margin-bottom:6px;font-size:12.8px;line-height:1.5;color:var(--ink-2)}
+.ver-list li:last-child{margin-bottom:0}
+.ver-list li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.32)}
+.ver-later{display:block;width:100%;margin-top:6px;padding:10px;background:none;color:var(--ink-3);font-size:13.5px}
+
 /* toast */
 .toast{
   position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,8px);
@@ -245,34 +258,34 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 /* ---------- splash ---------- */
 .splash{
   position:fixed;inset:0;z-index:120;overflow:hidden;
-  background:#0a0b0e;
-  transition:opacity .38s var(--ease);
+  background:#080a0e;
+  transition:opacity .36s var(--ease);
 }
 .splash.is-hidden{opacity:0;pointer-events:none}
-.splash::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(178deg,#151a23 0%,#0e1116 48%,#0a0b0e 100%);
+/* 底图由 splash-art.css 内联注入（星空图 data URI） */
+.splash-art{position:absolute;inset:0;background-position:center;background-size:cover}
+.splash-shade{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,7,11,.32) 0%,rgba(5,7,11,0) 28%,rgba(5,7,11,.08) 62%,rgba(5,7,11,.66) 100%);
 }
-.splash::after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(94% 58% at 50% 17%,rgba(10,132,255,.13),transparent 68%);
+.splash-skip{
+  position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:16px;
+  min-width:76px;height:32px;padding:0 14px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  color:rgba(255,255,255,.94);font-size:13px;font-weight:500;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
 }
-/* 背景图位：用户给图后放在这里，未给时为空 */
-.splash-art{position:absolute;inset:0;background-position:center;background-size:cover;opacity:.92}
-.splash-anchor{
-  position:absolute;left:0;right:0;top:calc(50% + 118px);transform:translateY(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:14px;
+.splash-foot{
+  position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);
+  display:flex;justify-content:center;
 }
-.splash-brand{display:flex;align-items:center;gap:12px;animation:splashBrandIn .5s var(--ease) both}
-.splash-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;overflow:hidden;animation:breathe 2.4s var(--ease) infinite}
-.splash-icon svg{width:44px;height:44px;display:block}
-.splash-name{font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
-.splash-bar{width:96px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;animation:splashBarIn .5s .1s var(--ease) both}
-.splash-bar i{display:block;height:100%;width:28%;border-radius:2px;background:rgba(245,246,248,.75);animation:creep 1.5s var(--ease) infinite}
-@keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.035);opacity:1}}
-@keyframes creep{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
-@keyframes splashBrandIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@keyframes splashBarIn{from{opacity:0}to{opacity:1}}
+.splash-brand{display:flex;align-items:center;gap:12px;animation:splashBrandIn .5s .06s var(--ease) both}
+.splash-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden;animation:breathe 2.6s var(--ease) infinite}
+.splash-icon svg{width:52px;height:52px;display:block}
+.splash-name{font-size:20px;font-weight:600;letter-spacing:-.01em;color:#f5f6f8}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.94}50%{transform:scale(1.03);opacity:1}}
+@keyframes splashBrandIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
 /* ---------- coin ---------- */
 .coin-screen{
