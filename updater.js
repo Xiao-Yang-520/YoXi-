@@ -60,6 +60,15 @@
       li.textContent = t;
       ul.append(li);
     });
+    // 纯界面更新：不提供安装包下载，只走热更新
+    const ipaBtn = el('verIPA'), hotBtn = el('verHot'), sub = el('verSub');
+    if (ipaBtn) ipaBtn.hidden = !!m.webOnly;
+    if (hotBtn && m.webOnly) {
+      hotBtn.textContent = '立即更新';
+      hotBtn.classList.remove('btn-ghost');
+      hotBtn.classList.add('btn');
+    }
+    if (sub && m.webOnly) sub.textContent = '本次是界面更新，几秒装好，不用重装软件';
     mask.hidden = false;
   }
 

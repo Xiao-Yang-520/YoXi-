@@ -191,6 +191,21 @@
     } catch { UI.toast('清理失败，请重试'); }
   });
 
+  /* ---------- 我的：外链 ---------- */
+  const LINKS = {
+    repo: 'https://github.com/Xiao-Yang-520/YoXi-',
+    group: '',                                                 // 群链接，填上就生效
+    site: 'https://xiao-yang-520.github.io/YoXi-/'
+  };
+  function openLink(url, tip) {
+    if (!url) { UI.toast(tip || '链接还没设置'); return; }
+    location.href = url;
+  }
+  $('#rowRepo').addEventListener('click', () => openLink(LINKS.repo));
+  $('#rowSite').addEventListener('click', () => openLink(LINKS.site));
+  $('#rowGroup').addEventListener('click', () => openLink(LINKS.group, '群链接还没设置'));
+  if (LINKS.group) $('#rowGroupSide').textContent = '点击加入';
+
   $('#rowAbout').addEventListener('click', async () => {
     const info = await (window.Updater ? Updater.info() : Promise.resolve(null));
     const logs = (info && info.changelog && info.changelog.length)

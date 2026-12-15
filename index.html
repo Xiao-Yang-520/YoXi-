@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="工具箱">
-<meta name="app-version" content="1.3.1">
-<meta name="app-build" content="202612151941">
+<meta name="app-version" content="1.3.2">
+<meta name="app-build" content="202612152045">
 <title>苹果工具箱</title>
 <style>/* ---------- base ---------- */
 :root{
@@ -282,19 +282,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 }
 .splash-skip{
   position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:16px;
-  min-width:76px;height:32px;padding:0 14px;border-radius:16px;
-  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  min-width:82px;height:32px;padding:0 14px;border-radius:16px;
+  border:none;background:rgba(255,255,255,.16);
   color:rgba(255,255,255,.94);font-size:13px;font-weight:500;letter-spacing:.01em;
   font-variant-numeric:tabular-nums;
   pointer-events:none;   /* 只显示倒计时，点了不生效 */
+  transition:none;       /* 不做任何过渡，避免数字变化时闪一下 */
 }
+.splash-skip span{display:inline-block;min-width:48px;text-align:center}
 .splash-foot{
   position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);
   display:flex;justify-content:center;
 }
 .splash-brand{display:flex;align-items:center;gap:12px;animation:splashBrandIn .5s .06s var(--ease) both}
-.splash-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden;animation:breathe 2.6s var(--ease) infinite}
+.splash-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden}
 .splash-icon svg{width:52px;height:52px;display:block}
 .splash-name{font-size:20px;font-weight:600;letter-spacing:-.01em;color:#f5f6f8}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.94}50%{transform:scale(1.03);opacity:1}}
@@ -409,7 +410,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <p>在 Safari 里点分享，选「添加到主屏幕」，就有全屏的独立图标，和原生应用一样。</p>
     </div>
 
-    <p class="foot" id="footNote">版本 1.3.1　·　本机运行</p>
+    <p class="foot" id="footNote">版本 1.3.2　·　本机运行</p>
   </section>
 
   <!-- 工具 -->
@@ -433,8 +434,35 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       </div>
       <div class="profile-text">
         <p class="name">苹果工具箱</p>
-        <p class="meta" id="profileVer">版本 1.3.1（202612151941）</p>
+        <p class="meta" id="profileVer">版本 1.3.2（202612152045）</p>
       </div>
+    </div>
+
+    <div class="glass list">
+      <button class="row" id="rowRepo">
+        <span class="row-ico">
+          <svg viewBox="0 0 24 24"><path d="M9 19.5c-4.5 1.4-4.5-2.3-6-2.8m12 5.3v-3.4c0-1 .1-1.4-.5-2 2.3-.3 4.5-1.1 4.5-5a3.9 3.9 0 0 0-1.1-2.7 3.6 3.6 0 0 0-.1-2.7s-.9-.3-2.9 1.1a10 10 0 0 0-5.2 0C7.7 5.9 6.8 6.2 6.8 6.2a3.6 3.6 0 0 0-.1 2.7A3.9 3.9 0 0 0 5.6 11.6c0 3.9 2.2 4.7 4.5 5-.4.4-.5.9-.5 1.9v3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="row-main">GitHub 仓库</span>
+        <span class="row-side">Xiao-Yang-520/YoXi-</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="row" id="rowGroup">
+        <span class="row-ico">
+          <svg viewBox="0 0 24 24"><circle cx="9.2" cy="9" r="3.1" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M3.6 19c.5-3 2.7-4.6 5.6-4.6s5.1 1.6 5.6 4.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M16 8.2a2.6 2.6 0 1 1 0 5.2M17.4 14.8c2 .4 3.2 1.7 3.6 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <span class="row-main">加入交流群</span>
+        <span class="row-side" id="rowGroupSide">未设置</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="row" id="rowSite">
+        <span class="row-ico">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M3.8 12h16.4M12 3.6c2.4 2.3 3.6 5.2 3.6 8.4s-1.2 6.1-3.6 8.4c-2.4-2.3-3.6-5.2-3.6-8.4S9.6 5.9 12 3.6z" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+        </span>
+        <span class="row-main">官网</span>
+        <span class="row-side">xiao-yang-520.github.io</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
 
     <div class="glass list">
@@ -526,7 +554,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <span class="ver-no" id="verNo"></span>
     </div>
     <h3 class="ver-title">发现新版本</h3>
-    <p class="ver-sub">可以直接在软件里下载安装包，不用回仓库找。</p>
+    <p class="ver-sub" id="verSub">可以直接在软件里下载安装包，不用回仓库找。</p>
     <ul class="ver-list" id="verList"></ul>
     <button class="btn" id="verIPA">下载安装包</button>
     <button class="btn-ghost" id="verHot">仅更新界面</button>
@@ -534,7 +562,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   </div>
 </div>
 
-<script id="appMeta" type="application/json">{"version":"1.3.1","build":"202612151941","notes":["启动页跳过按钮改成只显示倒计时，点了不生效","必须等 3 秒走完才自动进入主界面"],"changelog":[{"version":"1.3.1","date":"2026-12-15","notes":["启动页跳过按钮不再响应点击，只显示剩余秒数","必须等 3 秒倒计时结束才自动进入主界面"]},{"version":"1.3.0","date":"2026-12-15","notes":["启动页换上整屏星空底图，图标与「苹果工具箱」贴到屏幕底部","右上角新增跳过按钮，3 秒倒计时结束自动进主界面，点一下立刻跳过","启动第一帧直接是星空图，不再先闪白或黑一下","发现新版本时软件内弹卡片，点「下载安装包」直接下载 IPA，可存到文件或隔空投送","更新卡片里也能选「仅更新界面」，不重装立刻生效"]},{"version":"1.2.3","date":"2026-12-14","notes":["原生启动图补齐 1x/2x/3x 三档，缺分辨率导致的黑底不会再出现","图标直接烘进启动底图，点开第一帧就是完整启动画面","启动底色从近黑改为与启动图同一深蓝，边缘不再露黑","硬币两面渲染加固，去掉会吃掉背面可见性的裁剪","从工具弹层进抛硬币再返回，弹层不再被解锁滚动"]},{"version":"1.2.2","date":"2026-12-14","notes":["硬币换成真实一元硬币图：正面数字、背面菊花，边缘不再有字跑出去","启动页做进原生壳：点开立刻是启动图，黑屏只在系统那一瞬间","原生启动图与网页启动页图标、名字位置对齐，交接不闪不跳","抛硬币按钮与硬币本体都可以点，连抛不卡","硬币图片提前预取，进抛硬币页立刻能显示"]},{"version":"1.2.1","date":"2026-12-14","notes":["抛硬币改成独立页面：点「抛硬币」进新界面，硬币翻转后显示正反面","新增启动动画：上半屏留作背景图，下半屏是图标加「苹果工具箱」","启动背景图暂时空着，图到手直接替换"]},{"version":"1.2.0","date":"2026-12-14","notes":["新增转盘：吃什么、喝什么、做什么，选项可以自己改","新增日期倒数：还有几天、过去几天、差几周","新增月供计算：等额本息和等额本金一起看","新增折扣计算：几折到手多少，也能从现价反推折扣","更新日志改成按版本分组，新版排在最上面"]},{"version":"1.1.0","date":"2026-12-14","notes":["启动提速：整页合成单文件，首屏从五六次请求降到一次","启动时不再自动下载更新，改由「检查更新」按需下载","版本号写进页面，打开就能看到，不用等网络","去掉 Service Worker 注册和多余资源请求"]},{"version":"1.0.5","date":"2026-12-14","notes":["弹层底部留白，按钮不再贴边","基础九个工具：随机密码、随机数、时间戳、Base64、单位换算、颜色、文字统计、身体质量、金额大写"]},{"version":"1.0.0","date":"2026-12-14","notes":["首版：首页、工具、我的三个页面，底部液态玻璃切换条","首页大时钟与常用工具入口","支持热更新：发现新版本按进度下载后刷新"]}]}</script>
+<script id="appMeta" type="application/json">{"version":"1.3.2","build":"202612152045","notes":["启动页右上角只显示倒计时数字，去掉会晃的高亮和模糊底","倒计时走完 3 秒才自动进入主界面，中途点不动","「我的」新增 GitHub 仓库、加入交流群、官网三个入口"],"changelog":[{"version":"1.3.2","date":"2026-12-15","notes":["启动页右上角去掉高亮与模糊底，只留倒计时数字，不再一闪一闪","数字换成等宽定宽，每秒变化不再挤压跳动","倒计时结束才自动进主界面，全程点不动","「我的」新增 GitHub 仓库、加入交流群、官网跳转"]},{"version":"1.3.1","date":"2026-12-15","notes":["启动页跳过按钮不再响应点击，只显示剩余秒数","必须等 3 秒倒计时结束才自动进入主界面"]},{"version":"1.3.0","date":"2026-12-15","notes":["启动页换上整屏星空底图，图标与「苹果工具箱」贴到屏幕底部","右上角新增跳过按钮，3 秒倒计时结束自动进主界面，点一下立刻跳过","启动第一帧直接是星空图，不再先闪白或黑一下","发现新版本时软件内弹卡片，点「下载安装包」直接下载 IPA，可存到文件或隔空投送","更新卡片里也能选「仅更新界面」，不重装立刻生效"]},{"version":"1.2.3","date":"2026-12-14","notes":["原生启动图补齐 1x/2x/3x 三档，缺分辨率导致的黑底不会再出现","图标直接烘进启动底图，点开第一帧就是完整启动画面","启动底色从近黑改为与启动图同一深蓝，边缘不再露黑","硬币两面渲染加固，去掉会吃掉背面可见性的裁剪","从工具弹层进抛硬币再返回，弹层不再被解锁滚动"]},{"version":"1.2.2","date":"2026-12-14","notes":["硬币换成真实一元硬币图：正面数字、背面菊花，边缘不再有字跑出去","启动页做进原生壳：点开立刻是启动图，黑屏只在系统那一瞬间","原生启动图与网页启动页图标、名字位置对齐，交接不闪不跳","抛硬币按钮与硬币本体都可以点，连抛不卡","硬币图片提前预取，进抛硬币页立刻能显示"]},{"version":"1.2.1","date":"2026-12-14","notes":["抛硬币改成独立页面：点「抛硬币」进新界面，硬币翻转后显示正反面","新增启动动画：上半屏留作背景图，下半屏是图标加「苹果工具箱」","启动背景图暂时空着，图到手直接替换"]},{"version":"1.2.0","date":"2026-12-14","notes":["新增转盘：吃什么、喝什么、做什么，选项可以自己改","新增日期倒数：还有几天、过去几天、差几周","新增月供计算：等额本息和等额本金一起看","新增折扣计算：几折到手多少，也能从现价反推折扣","更新日志改成按版本分组，新版排在最上面"]},{"version":"1.1.0","date":"2026-12-14","notes":["启动提速：整页合成单文件，首屏从五六次请求降到一次","启动时不再自动下载更新，改由「检查更新」按需下载","版本号写进页面，打开就能看到，不用等网络","去掉 Service Worker 注册和多余资源请求"]},{"version":"1.0.5","date":"2026-12-14","notes":["弹层底部留白，按钮不再贴边","基础九个工具：随机密码、随机数、时间戳、Base64、单位换算、颜色、文字统计、身体质量、金额大写"]},{"version":"1.0.0","date":"2026-12-14","notes":["首版：首页、工具、我的三个页面，底部液态玻璃切换条","首页大时钟与常用工具入口","支持热更新：发现新版本按进度下载后刷新"]}]}</script>
 <script>/* 工具箱：每个工具的界面与逻辑都在这里 */
 (function () {
   const S = {
@@ -1293,6 +1321,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       li.textContent = t;
       ul.append(li);
     });
+    // 纯界面更新：不提供安装包下载，只走热更新
+    const ipaBtn = el('verIPA'), hotBtn = el('verHot'), sub = el('verSub');
+    if (ipaBtn) ipaBtn.hidden = !!m.webOnly;
+    if (hotBtn && m.webOnly) {
+      hotBtn.textContent = '立即更新';
+      hotBtn.classList.remove('btn-ghost');
+      hotBtn.classList.add('btn');
+    }
+    if (sub && m.webOnly) sub.textContent = '本次是界面更新，几秒装好，不用重装软件';
     mask.hidden = false;
   }
 
@@ -1631,6 +1668,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       setTimeout(() => location.reload(), 600);
     } catch { UI.toast('清理失败，请重试'); }
   });
+
+  /* ---------- 我的：外链 ---------- */
+  const LINKS = {
+    repo: 'https://github.com/Xiao-Yang-520/YoXi-',
+    group: '',                                                 // 群链接，填上就生效
+    site: 'https://xiao-yang-520.github.io/YoXi-/'
+  };
+  function openLink(url, tip) {
+    if (!url) { UI.toast(tip || '链接还没设置'); return; }
+    location.href = url;
+  }
+  $('#rowRepo').addEventListener('click', () => openLink(LINKS.repo));
+  $('#rowSite').addEventListener('click', () => openLink(LINKS.site));
+  $('#rowGroup').addEventListener('click', () => openLink(LINKS.group, '群链接还没设置'));
+  if (LINKS.group) $('#rowGroupSide').textContent = '点击加入';
 
   $('#rowAbout').addEventListener('click', async () => {
     const info = await (window.Updater ? Updater.info() : Promise.resolve(null));
