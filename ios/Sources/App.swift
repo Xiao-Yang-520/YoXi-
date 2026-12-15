@@ -24,7 +24,8 @@ final class SplashView: UIView {
     private let foot = UIStackView()
     private let iconView = UIImageView()
     private let nameLabel = UILabel()
-    private let skipButton = UIButton(type: .system)
+    private let skipPill = UIView()
+    private let skipLabel = UILabel()
 
     private var timer: Timer?
     private var left = 3
@@ -61,17 +62,21 @@ final class SplashView: UIView {
         foot.addArrangedSubview(iconView)
         foot.addArrangedSubview(nameLabel)
 
-        skipButton.setTitle("跳过 3", for: .normal)
-        skipButton.titleLabel?.font = .systemFont(ofSize: 13, weight: .medium)
-        skipButton.setTitleColor(UIColor(white: 1, alpha: 0.92), for: .normal)
-        skipButton.backgroundColor = UIColor(white: 1, alpha: 0.14)
-        skipButton.layer.cornerRadius = 16
-        skipButton.clipsToBounds = true
-        skipButton.contentEdgeInsets = UIEdgeInsets(top: 0, left: 14, bottom: 0, right: 14)
-        // 只做倒计时显示，不接受点击：必须等秒数走完自动进入
-        skipButton.isUserInteractionEnabled = false
+        // 倒计时只用普通标签，不用按钮：系统按钮每秒换字会带淡入动画，看着就是一闪一闪
+        skipPill.backgroundColor = UIColor(white: 1, alpha: 0.14)
+        skipPill.layer.cornerRadius = 16
+        skipPill.clipsToBounds = true
+        skipPill.isUserInteractionEnabled = false
 
-        [art, shade, foot, skipButton].forEach {
+        skipLabel.text = "跳过 3"
+        skipLabel.font = .monospacedDigitSystemFont(ofSize: 13, weight: .medium)
+        skipLabel.textColor = UIColor(white: 1, alpha: 0.92)
+        skipLabel.textAlignment = .center
+        skipLabel.isUserInteractionEnabled = false
+        skipLabel.translatesAutoresizingMaskIntoConstraints = false
+        skipPill.addSubview(skipLabel)
+
+        [art, shade, foot, skipPill].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
             addSubview($0)
         }
@@ -94,22 +99,30 @@ final class SplashView: UIView {
             foot.centerXAnchor.constraint(equalTo: centerXAnchor),
             foot.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -64),
 
-            skipButton.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 8),
-            skipButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -18),
-            skipButton.heightAnchor.constraint(equalToConstant: 32),
-            skipButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 76)
+            skipPill.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 8),
+            skipPill.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -18),
+            skipPill.heightAnchor.constraint(equalToConstant: 32),
+            skipPill.widthAnchor.constraint(equalToConstant: 84),
+
+            skipLabel.centerXAnchor.constraint(equalTo: skipPill.centerXAnchor),
+            skipLabel.centerYAnchor.constraint(equalTo: skipPill.centerYAnchor)
         ])
 
         foot.alpha = 0
-        skipButton.alpha = 0
+        skipPill.alpha = 0
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
+    private var shadeSize: CGSize = .zero
+
     override func layoutSubviews() {
         super.layoutSubviews()
         // 底部渐暗（用 layer 画，避免额外视图层级的模糊开销）
-        layer.sublayers?.filter { $0.name == "shade" }.forEach { $0.removeFromSuperlayer() }
+        // 只在尺寸变化时重画，避免每次布局都把整屏渐变重建一遍导致闪一下
+        guard shadeSize != bounds.size || shade.layer.sublayers?.isEmpty != false else { return }
+        shadeSize = bounds.size
+        shade.layer.sublayers?.forEach { $0.removeFromSuperlayer() }
         let g = CAGradientLayer()
         g.name = "shade"
         g.frame = bounds
@@ -120,26 +133,26 @@ final class SplashView: UIView {
             UIColor(white: 0, alpha: 0.62).cgColor
         ]
         g.locations = [0, 0.28, 0.62, 1]
-        shade.layer.sublayers?.forEach { $0.removeFromSuperlayer() }
         shade.layer.addSublayer(g)
     }
 
     func start() {
         UIView.animate(withDuration: 0.32, delay: 0, options: [.curveEaseOut]) {
             self.foot.alpha = 1
-            self.skipButton.alpha = 1
         }
-        UIView.animate(withDuration: 1.3, delay: 0, options: [.repeat, .autoreverse, .curveEaseInOut]) {
-            self.iconView.transform = CGAffineTransform(scaleX: 1.03, y: 1.03)
-        }
+        // 倒计时胶囊直接出现，不做淡入，避免和每秒换字叠在一起看着闪
+        skipPill.alpha = 1
+
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] t in
             guard let self = self else { t.invalidate(); return }
             self.left -= 1
-            if self.left > 0 {
-                self.skipButton.setTitle("跳过 \(self.left)", for: .normal)
-            } else {
-                self.skipButton.setTitle("跳过", for: .normal)
+            // 不做动画，直接换文字
+            UIView.performWithoutAnimation {
+                self.skipLabel.text = self.left > 0 ? "跳过 \(self.left)" : "跳过"
+                self.skipLabel.layoutIfNeeded()
+            }
+            if self.left <= 0 {
                 t.invalidate()
                 self.countdownDone = true
                 self.owner?.splashCountdownFinished()
@@ -185,6 +198,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKScriptM
                                       forMainFrameOnly: true))
         uc.add(self, name: "splash")
         uc.add(self, name: "update")
+        uc.add(self, name: "open")
 
         webView = WKWebView(frame: .zero, configuration: config)
         webView.translatesAutoresizingMaskIntoConstraints = false
@@ -272,6 +286,14 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKScriptM
         }
         if message.name == "update" {
             handleUpdate(message.body)
+            return
+        }
+        if message.name == "open" {
+            // 网页点「仓库 / 群 / 官网」：交给 Safari 打开，应用内不跳走
+            guard let dict = message.body as? [String: Any],
+                  let raw = dict["url"] as? String,
+                  let url = URL(string: raw) else { return }
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
     }
 
@@ -300,7 +322,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKScriptM
             decisionHandler(.allow)
             return
         }
-        let internalHosts = ["xiao-yang-520.github.io", "github.com", "githubusercontent.com"]
+        // 只有自己的站点算站内；github / 群 / 其它外链一律交给系统浏览器
+        let internalHosts = ["xiao-yang-520.github.io", "githubusercontent.com"]
         let isInternal = internalHosts.contains { url.host?.hasSuffix($0) ?? false }
         if navigationAction.navigationType == .linkActivated, !isInternal {
             UIApplication.shared.open(url)

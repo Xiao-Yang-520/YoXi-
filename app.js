@@ -199,7 +199,20 @@
   };
   function openLink(url, tip) {
     if (!url) { UI.toast(tip || '链接还没设置'); return; }
-    location.href = url;
+    // 原生壳里交给系统用 Safari 打开，别在应用内跳走（会白屏卡死）
+    try {
+      const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.open;
+      if (h) { h.postMessage({ url: url }); return; }
+    } catch (e) { /* 忽略 */ }
+    // 网页版：复制链接，避免整页被替换
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url);
+        UI.toast('链接已复制');
+        return;
+      }
+    } catch (e) { /* 忽略 */ }
+    UI.toast('请长按复制链接');
   }
   $('#rowRepo').addEventListener('click', () => openLink(LINKS.repo));
   $('#rowSite').addEventListener('click', () => openLink(LINKS.site));
